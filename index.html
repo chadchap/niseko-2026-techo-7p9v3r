@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌈 NISEKO 2026 GLAM PRIDE · 二世古妖艷彩虹親子手帳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-velvet: #11071B;
+      --bg-card: rgba(29, 14, 46, 0.86);
+      --bg-card-soft: rgba(42, 20, 66, 0.72);
+      --text-main: #FFF9FC;
+      --text-sub: #E4D2F0;
+      --text-muted: #B99FD0;
+      --pride-red: #FF1E56;
+      --pride-orange: #FF7B00;
+      --pride-yellow: #FFD60A;
+      --pride-green: #00E676;
+      --pride-blue: #00B4FF;
+      --pride-purple: #B5179E;
+      --pride-pink: #FF4DC4;
+      --pride-grad: linear-gradient(90deg, #FF1E56 0%, #FF7B00 18%, #FFD60A 36%, #00E676 54%, #00B4FF 74%, #B5179E 92%, #FF4DC4 100%);
+      --glam-border: rgba(255, 77, 196, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-velvet);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 30, 86, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(0, 180, 255, 0.20), transparent 38%),
+        radial-gradient(circle at 50% 65%, rgba(181, 23, 158, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 92%, rgba(255, 214, 10, 0.14), transparent 35%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+
+    /* 彩虹旗幟流動頂部緞帶 */
+    .pride-ribbon {
+      height: 7px;
+      width: 100%;
+      background: var(--pride-grad);
+      background-size: 200% 100%;
+      animation: shimmerFlag 7s linear infinite;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 2px 18px rgba(255, 77, 196, 0.55);
+    }
+    @keyframes shimmerFlag {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    /* 妖艷彩虹旗幟 Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      background: linear-gradient(135deg, rgba(44, 12, 68, 0.94) 0%, rgba(22, 8, 38, 0.96) 55%, rgba(56, 12, 54, 0.92) 100%);
+      border: 1.5px solid rgba(255, 77, 196, 0.45);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 30, 86, 0.22);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    /* Progress Pride 旗幟幾何三角裝飾 */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(255, 30, 86, 0.16), rgba(255, 123, 0, 0.12), rgba(255, 214, 10, 0.10), rgba(0, 230, 118, 0.10), rgba(0, 180, 255, 0.14), rgba(181, 23, 158, 0.20));
+      pointer-events: none;
+    }
+    .pride-flag-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 150px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FF1E56 0 10px,
+        #FF7B00 10px 20px,
+        #FFD60A 20px 30px,
+        #00E676 30px 40px,
+        #00B4FF 40px 50px,
+        #B5179E 50px 60px
+      );
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 214, 10, 0.55);
+      color: #FFE875;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: "Playfair Display", "Noto Sans TC", serif;
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 900;
+      line-height: 1.18;
+      background: linear-gradient(90deg, #FFFFFF 0%, #FFB3E6 32%, #FFE57F 65%, #7CE8FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 28px rgba(255, 77, 196, 0.35);
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      max-width: 680px;
+      margin-bottom: 16px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFF;
+      backdrop-filter: blur(8px);
+    }
+    .meta-pill.glam {
+      background: linear-gradient(90deg, rgba(255, 30, 86, 0.35), rgba(181, 23, 158, 0.45));
+      border-color: rgba(255, 77, 196, 0.65);
+    }
+
+    /* 主分頁切換（行程總覽 vs 餐廳熱點寶庫） */
+    .mode-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, #FF1E56 0%, #B5179E 55%, #6A00F4 100%);
+      color: #FFF;
+      border-color: rgba(255, 214, 10, 0.7);
+      box-shadow: 0 6px 24px rgba(255, 30, 86, 0.4);
+    }
+
+    /* 7 日快速跳轉彩虹列 */
+    .day-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scrollbar-width: none;
+    }
+    .day-strip::-webkit-scrollbar { display: none; }
+    .day-chip {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(28, 12, 46, 0.85);
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .day-chip:hover { transform: translateY(-1px); border-color: var(--pride-pink); }
+    .day-chip.active {
+      background: var(--pride-grad);
+      color: #160722;
+      border-color: #FFF;
+      box-shadow: 0 4px 16px rgba(255, 77, 196, 0.45);
+    }
+
+    /* 每日妖艷彩虹卡片 */
+    .day-card {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 24px;
+      border: 1.5px solid var(--glam-border);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+    .day-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--day-accent, var(--pride-grad));
+    }
+
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+      padding-left: 8px;
+    }
+    .day-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #160722;
+      background: var(--day-accent, var(--pride-grad));
+    }
+    .day-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #FFF;
+      margin-top: 4px;
+    }
+    .day-route {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFD6E8;
+    }
+
+    /* 時間線項目 */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 8px;
+    }
+    .slot-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: border-color 0.2s;
+    }
+    .slot-item.booked {
+      background: linear-gradient(135deg, rgba(255, 30, 86, 0.20), rgba(181, 23, 158, 0.24));
+      border: 1.5px solid rgba(255, 214, 10, 0.65);
+      box-shadow: 0 0 18px rgba(255, 77, 196, 0.18);
+    }
+    .slot-item.family-auto {
+      border-left: 3px solid #00E676;
+    }
+
+    .slot-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .slot-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .time-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFF;
+    }
+    .tag-booked {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #FFD60A, #FF7B00);
+      color: #1A0826;
+    }
+    .tag-family {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(0, 230, 118, 0.18);
+      border: 1px solid rgba(0, 230, 118, 0.45);
+      color: #80FFBF;
+    }
+    .tag-swappable {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 77, 196, 0.22);
+      border: 1px solid rgba(255, 77, 196, 0.55);
+      color: #FFB8E8;
+    }
+
+    .slot-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .slot-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .slot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+    .drive-note {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8BE9FD;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn-glam {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #FF1E56, #FF4DC4);
+      color: #FFF;
+      box-shadow: 0 4px 12px rgba(255, 30, 86, 0.35);
+      transition: transform 0.15s;
+    }
+    .btn-glam:hover { transform: scale(1.03); }
+    .btn-ghost {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFF;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.20); }
+
+    /* 餐廳＆熱點寶庫頁 */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(28, 12, 46, 0.8);
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: linear-gradient(90deg, #FF7B00, #FF1E56, #B5179E);
+      color: #FFF;
+      border-color: #FFD60A;
+    }
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .vault-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(255, 77, 196, 0.3);
+      border-radius: 20px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* 彈窗選擇器（只換餐廳或熱點！） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 3, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 84vh;
+      background: #1B0C2E;
+      border: 2px solid rgba(255, 77, 196, 0.55);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+    .modal-head {
+      padding: 16px 18px;
+      background: linear-gradient(90deg, rgba(255, 30, 86, 0.32), rgba(181, 23, 158, 0.35), rgba(0, 180, 255, 0.28));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pick-option {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: #FFF;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pick-option:hover, .pick-option.selected {
+      background: rgba(255, 77, 196, 0.22);
+      border-color: #FFD60A;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF1E56, #B5179E, #00B4FF);
+      color: #FFF;
+      font-size: 12.5px;
+      font-weight: 900;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.25s;
+    }
+    .toast.hidden { display: none; }
+
+    /* 底部彩虹旗幟裝飾條 */
+    .footer-flag {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .flag-bars {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      max-width: 240px;
+      margin: 0 auto 10px;
+    }
+    .flag-bars span { flex: 1; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+      .hero { padding: 34px 32px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pride-ribbon"></div>
+
+  <div class="container">
+    <!-- 妖艷彩虹旗幟 Hero -->
+    <header class="hero">
+      <div class="pride-flag-corner"></div>
+      <div class="hero-inner">
+        <div class="hero-eyebrow">🏳️‍🌈 GLAM PRIDE EDITION · 2026–2027 唯一專屬版</div>
+        <h1 class="hero-title">NISEKO 2026 妖艷彩虹・親子粉雪手帳</h1>
+        <p class="hero-sub">
+          全團專屬 7 日二世古行程（27/12 – 2/1）！已鎖定 CX584 / CX583 航班、Aozora 基地及已預訂餐廳，每日順路自動編排親子玩雪、溫泉、牧場與跨年煙花；只保留最實用嘅<strong>「餐廳＆打卡熱點自由替換」</strong>！
+        </p>
+        <div class="meta-pills">
+          <span class="meta-pill glam">✈️ CX584 (27/12 10:25→15:55)</span>
+          <span class="meta-pill glam">✈️ CX583 (2/1 17:05→22:05)</span>
+          <span class="meta-pill">🏠 固定住宿：Aozora Niseko</span>
+          <span class="meta-pill">🥂 亮點：AZABU 8人 · Luke's 15人 · NYE 跨年煙花</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 雙主頁切換：唯一行程表 vs 餐廳＆熱點寶庫 -->
+    <div class="mode-bar">
+      <button id="tabPlanBtn" class="mode-btn active">🏳️‍🌈 7 日彩虹親子行程</button>
+      <button id="tabVaultBtn" class="mode-btn">💋 餐廳＆打卡熱點自選庫</button>
+    </div>
+
+    <!-- 行程檢視 -->
+    <section id="planSection">
+      <div id="dayStrip" class="day-strip"></div>
+      <div id="daysContainer"></div>
+    </section>
+
+    <!-- 餐廳＆熱點自選庫 -->
+    <section id="vaultSection" style="display:none;">
+      <div id="vaultFilters" class="filter-row"></div>
+      <div id="vaultGrid" class="vault-grid"></div>
+    </section>
+
+    <footer class="footer-flag">
+      <div class="flag-bars">
+        <span style="background:#FF1E56"></span>
+        <span style="background:#FF7B00"></span>
+        <span style="background:#FFD60A"></span>
+        <span style="background:#00E676"></span>
+        <span style="background:#00B4FF"></span>
+        <span style="background:#B5179E"></span>
+      </div>
+      🏳️‍🌈 Niseko 2026–2027 Glam Pride Family Edition · 你揀過嘅餐廳／熱點會自動儲存喺手機！
+      <div style="margin-top:8px;">
+        <button id="resetCustomBtn" class="btn-ghost" style="font-size:11px;">🔄 重設為原始推薦行程</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 餐廳／熱點自由替換彈窗 -->
+  <div id="pickerModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div id="modalTitle" style="font-size:16px;font-weight:900;color:#FFF;"></div>
+          <div id="modalSub" style="font-size:12px;color:#FFD6E8;"></div>
+        </div>
+        <button id="closeModalBtn" class="btn-ghost">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = "niseko_2026_glam_pride_v1";
+
+    // =========================================================================
+    // 1. 精選餐廳 & 順路親子打卡熱點庫（只留餐廳或熱點選擇！）
+    // =========================================================================
+    const OPTIONS_DB = {
+      // --- 餐廳選項 (food) ---
+      home_nabe: {
+        kind: "food", area: "Hirafu / Aozora",
+        name: "🏠 Home 溫馨圍爐（Aozora 自煮北海道海鮮火鍋／壽喜燒）",
+        desc: "喺 Kutchan 超市買齊毛蟹、北海道和牛同帶子，一家大小著住睡衣暖笠笠圍爐最舒服！",
+        mapQ: "Aozora Niseko Hirafu"
+      },
+      aeon_mall: {
+        kind: "food", area: "Chitose / 順路",
+        name: "🛒 Aeon Mall（千歲／俱知安順路補貨＋美食廣場）",
+        desc: "落機順路食拉麵／壽司兼入齊幾日早餐牛奶、士多啤梨、零食同暖包！",
+        mapQ: "AEON Chitose Hokkaido"
+      },
+      ph_lounge: {
+        kind: "food", area: "Hanazono",
+        name: "🍽️ Semi Buffet @ The Lounge, Park Hyatt Hanazono（12:30 已訂）",
+        desc: "柏悅酒店華麗雪景半自助午餐，甜品檯同熱食一流，大人影靚相小朋友食得開心！",
+        mapQ: "Park Hyatt Niseko Hanazono"
+      },
+      hanazono_fc: {
+        kind: "food", area: "Hanazono",
+        name: "🍽️ Hanazono EDGE / 308 Food Court",
+        desc: "滑完雪直接入去食北海道濃湯拉麵、炸豬扒咖喱、熱朱古力，座位多唔使等！",
+        mapQ: "Hanazono EDGE Niseko"
+      },
+      azabu_omakase: {
+        kind: "food", area: "Hirafu / Hanazono",
+        name: "🍣 Omakase (AZABU) 19:15 · 8人已訂",
+        desc: "高顏值日式發辦壽司晚宴，時令北海道海膽、拖羅與清酒配搭，妖艷微醺之夜！",
+        mapQ: "Azabu Niseko"
+      },
+      annupuri_buffet: {
+        kind: "food", area: "Annupuri",
+        name: "🍽️ Buffet - Annupuri（Nook / Northern Resort）",
+        desc: "雪場旁豐盛自助午餐，有熱湯、北海道咖喱、烤雞與甜品，親子長輩最啱！",
+        mapQ: "Niseko Northern Resort Annupuri"
+      },
+      lukes_alpine: {
+        kind: "food", area: "Hirafu",
+        name: "🥩 Steak House - Luke's Alpine Club 19:00 · 15人已訂",
+        desc: "全團 15 人熱鬧包場感牛扒屋！炭烤北海道和牛、羊架同紅酒，氣氛滿分！",
+        mapQ: "Luke's Alpine Club Niseko"
+      },
+      rusutsu_buffet: {
+        kind: "food", area: "Rusutsu",
+        name: "🍽️ Rusutsu Resort Buffet（Octoberfest / Kazahana）",
+        desc: "留壽都度假村超人氣自助餐，北海道海鮮、蟹腳、兒童專區甜品一應俱全！",
+        mapQ: "Rusutsu Resort Hokkaido"
+      },
+      sapporo_lunch: {
+        kind: "food", area: "Sapporo",
+        name: "🛒 Sapporo 札幌站美食＆手信（Stellar Place / 拉麵共和國）",
+        desc: "臨走前喺札幌站食碗正宗味噌拉麵或湯咖喱，順手掃齊六花亭、白色戀人！",
+        mapQ: "Sapporo Stellar Place"
+      },
+      // --- 可替換／加選備用人氣餐廳 ---
+      alt_an_dining: {
+        kind: "food", area: "Hirafu",
+        name: "✨ An Dining（Ki Niseko 現代北海道料理）",
+        desc: "Hirafu 纜車站旁高質感餐廳，主打北海道和牛漢堡、蟹肉意粉，親子友善！",
+        mapQ: "An Dining Ki Niseko"
+      },
+      alt_kumo: {
+        kind: "food", area: "Hirafu",
+        name: "✨ Kumo Restaurant（Skye Niseko 景觀居酒屋）",
+        desc: "落地大玻璃望雪山夜景，串燒、天婦羅、兒童烏冬全部高水準！",
+        mapQ: "Kumo Restaurant Niseko"
+      },
+      alt_niseko_pizza: {
+        kind: "food", area: "Hirafu",
+        name: "🍕 Niseko Pizza（Hirafu 窯烤薄餅＆意粉）",
+        desc: "離 Aozora 近，即烤北海道芝士薄餅＋意粉，唔想煮飯時嘅最輕鬆親子選擇！",
+        mapQ: "Niseko Pizza Hirafu"
+      },
+      alt_rakuichi: {
+        kind: "food", area: "Annupuri",
+        name: "🍜 樂一蕎麥麵 Rakuichi Soba（Annupuri 名店）",
+        desc: "二世古傳奇手打蕎麥麵配酥脆天婦羅，離 Annupuri 雪場僅 5 分鐘車程。",
+        mapQ: "Rakuichi Soba Niseko"
+      },
+      alt_bangbang: {
+        kind: "food", area: "Hirafu",
+        name: "🔥 阿武茶 / Bang Bang 炭火燒鳥居酒屋",
+        desc: "Hirafu 超人氣老牌居酒屋，串燒、壽喜燒鍋熱辣辣超有氣氛！",
+        mapQ: "Niseko Bang Bang Hirafu"
+      },
+      alt_soup_curry: {
+        kind: "food", area: "Sapporo",
+        name: "🍛 Garaku / Suage+ 札幌人氣湯咖喱",
+        desc: "札幌必食招牌濃郁雞腿蔬菜湯咖喱，可選免辣兒童版！",
+        mapQ: "Soup Curry Garaku Sapporo"
+      },
+
+      // --- 順路親子＆妖艷打卡熱點 (spot) ---
+      spot_hanazono_tube: {
+        kind: "spot", area: "Hanazono",
+        name: "🌈 Hanazono Tube Park 雪圈樂園＋彩虹魔毯初級區",
+        desc: "唔使學滑雪都可以坐大雪圈極速滑落雪坡！大人細路笑到停唔到，影相極靚！",
+        mapQ: "Niseko Hanazono Resort"
+      },
+      spot_mountain_lights: {
+        kind: "spot", area: "Hanazono",
+        name: "✨ Mountain Lights 夢幻雪地霓虹光影展（黃昏限定）",
+        desc: "超過 18 萬顆發光光纖點亮整片粉雪山坡，如彩虹極光般妖艷夢幻，必打卡！",
+        mapQ: "Mountain Lights Niseko Hanazono"
+      },
+      spot_hanazono_gondola: {
+        kind: "spot", area: "Hanazono",
+        name: "🚡 Symphony Gondola 暖廂纜車賞羊蹄山雪景",
+        desc: "超舒適全封閉纜車直上雪峰，唔滑雪嘅長輩小朋友都可以優雅嘆靚景！",
+        mapQ: "Hanazono Symphony Gondola"
+      },
+      spot_milk_kobo: {
+        kind: "spot", area: "Hirafu / 順路",
+        name: "🍦 高橋牧場 Milk Kobo（超濃鮮奶泡芙＋雪糕＋羊蹄山打卡框）",
+        desc: "二世古必去親子聖地！即唧脆皮忌廉泡芙、芝士撻配超壯觀羊蹄山雪景！",
+        mapQ: "Niseko Takahashi Dairy Farm Milk Kobo"
+      },
+      spot_annupuri_snow: {
+        kind: "spot", area: "Annupuri",
+        name: "🏂 Annupuri 寬闊粉雪道＋親子玩雪堆雪人區",
+        desc: "二世古坡度最溫和、最開揚嘅雪區，新手同小朋友練習完全零壓力！",
+        mapQ: "Niseko Annupuri International Ski Area"
+      },
+      spot_kanronomori_onsen: {
+        kind: "spot", area: "Annupuri",
+        name: "♨️ 甘露之森 / 湯心亭 露天雪景溫泉（離雪場 5 分鐘）",
+        desc: "飄雪底下浸暖笠笠天然溫泉！滑完雪成家鬆一鬆，紅粉緋緋去食 Luke's 牛扒！",
+        mapQ: "Niseko Kanronomori Onsen"
+      },
+      spot_nye_fireworks: {
+        kind: "spot", area: "Hirafu / Annupuri",
+        name: "🎆 NYE 跨年火把滑雪巡遊 (Torchlight Parade) ＋ 零點煙花倒數",
+        desc: "二世古一年一度最妖艷華麗跨年盛事！過百位滑雪教練手舉火把滑落雪山再放煙花！",
+        mapQ: "Niseko Grand Hirafu"
+      },
+      spot_rusutsu_carousel: {
+        kind: "spot", area: "Rusutsu",
+        name: "🎠 留壽都夢幻雙層旋轉木馬（免費！）＋蠟筆小新玩雪樂園",
+        desc: "度假村室內華麗雙層旋轉木馬免費任坐＋超多親子雪地玩具、雪地電單車！",
+        mapQ: "Rusutsu Resort Merry-go-round"
+      },
+      spot_rusutsu_gondola: {
+        kind: "spot", area: "Rusutsu",
+        name: "🏔️ 留壽都 West Mt. 觀景纜車＋室內溫水波浪泳池",
+        desc: "上山 360 度遠眺羊蹄山同洞爺湖，落山可帶小朋友去室內恆溫波浪池放電！",
+        mapQ: "Rusutsu Resort Ski Area"
+      },
+      spot_cts_doraemon: {
+        kind: "spot", area: "New Chitose Airport",
+        name: "🐱 新千歲機場 Doraemon 叮噹樂園＋Royce 朱古力世界",
+        desc: "上 CX583 機前最後 1.5 小時黃金放電站！睇即製朱古力工廠兼買最後一轉手信！",
+        mapQ: "New Chitose Airport Royce Chocolate World"
+      },
+      // --- 備用可替換熱點 ---
+      alt_niseko_village: {
+        kind: "spot", area: "Niseko Village",
+        name: "🦌 Niseko Village 馴鹿雪橇＆童話木屋購物街",
+        desc: "歐陸童話風木屋街，可預約馴鹿拉雪橇同買可愛北海道手作精品！",
+        mapQ: "The Village Niseko"
+      },
+      alt_hirafu_foodtruck: {
+        kind: "spot", area: "Hirafu",
+        name: "🍸 Hirafu 霓虹雪地酒吧＆美食車市集（Gypsy / Bar Gyu+）",
+        desc: "打卡二世古最紅「紅色雪櫃門」秘密酒吧與霓虹夜色美食車，充滿妖艷冬夜氛圍！",
+        mapQ: "Bar Gyu+ Niseko"
+      },
+      alt_fukidashi: {
+        kind: "spot", area: "Kyogoku / 順路",
+        name: "💧 京極名水公園（羊蹄山天然雪融湧泉打卡）",
+        desc: "回札幌順路景點，雪景中睇清澈不結冰嘅翡翠泉水，空氣超清新！",
+        mapQ: "Fukidashi Park Kyogoku"
+      }
+    };
+
+    // =========================================================================
+    // 2. 唯一專屬 7 日行程結構（鎖定已確認項目，其餘自動順路親子配搭＋可換餐廳/熱點）
+    // =========================================================================
+    const DEFAULT_DAYS = [
+      {
+        id: "d1", date: "27/12 (日)", label: "Arrival", accent: "linear-gradient(90deg, #FF1E56, #FF7B00)",
+        title: "抵達北海道・順路掃貨入住 Aozora",
+        route: "香港 HKG → 新千歲 CTS → Aeon Mall → Aozora Hirafu",
+        slots: [
+          { time: "10:25–15:55", type: "fixed", tag: "✈️ 已確認航班", name: "CX584 香港直飛札幌新千歲 (CTS)", desc: "抵埗後領取行李及雪具，準備乘專車／租車前往二世古！", drive: "飛行約 4.5 小時", mapQ: "New Chitose Airport" },
+          { time: "16:45–18:00", type: "swappable", kind: "food", optId: "aeon_mall", drive: "機場出發約 15 分鐘（順路補貨）" },
+          { time: "20:00", type: "fixed", tag: "🏠 固定住宿", name: "Check-in Aozora Niseko", desc: "安頓行李、整頓滑雪裝備，早點休息迎接翌朝粉雪！", drive: "千歲 → Hirafu 車程約 2 小時", mapQ: "Aozora Niseko" }
+        ]
+      },
+      {
+        id: "d2", date: "28/12 (一)", label: "Hanazono", accent: "linear-gradient(90deg, #FF7B00, #FFD60A)",
+        title: "Hanazono 粉雪初體驗・柏悅華麗午宴",
+        route: "Aozora → Hanazono → Park Hyatt → Aozora",
+        slots: [
+          { time: "09:30–12:00", type: "swappable", kind: "spot", optId: "spot_hanazono_tube", autoFamily: true, drive: "Aozora → Hanazono 約 10–15 分鐘" },
+          { time: "12:30–14:30", type: "booked", tag: "💋 已預訂 12:30", optId: "ph_lounge", drive: "雪場步行直達 Park Hyatt" },
+          { time: "15:00–17:30", type: "swappable", kind: "spot", optId: "spot_mountain_lights", autoFamily: true, drive: "Park Hyatt 門外即睇黃昏亮燈！" },
+          { time: "19:00", type: "swappable", kind: "food", optId: "home_nabe", drive: "返回 Aozora 僅 12 分鐘（可換外食）" }
+        ]
+      },
+      {
+        id: "d3", date: "29/12 (二)", label: "Hanazono", accent: "linear-gradient(90deg, #FFD60A, #00E676)",
+        title: "花園雪峰纜車・高橋牧場泡芙・AZABU 壽司夜",
+        route: "Aozora → Hanazono → 高橋牧場 → AZABU (8人)",
+        slots: [
+          { time: "09:30–12:00", type: "swappable", kind: "spot", optId: "spot_hanazono_gondola", autoFamily: true, drive: "Aozora → Hanazono 纜車站 12 分鐘" },
+          { time: "12:15–13:45", type: "swappable", kind: "food", optId: "hanazono_fc", drive: "雪場內即食免拉車" },
+          { time: "14:30–16:30", type: "swappable", kind: "spot", optId: "spot_milk_kobo", autoFamily: true, drive: "順路經 Hirafu 去高橋牧場約 18 分鐘" },
+          { time: "19:15", type: "booked", tag: "💋 已預訂 19:15 · 8人", optId: "azabu_omakase", drive: "Aozora 出發約 5–10 分鐘" }
+        ]
+      },
+      {
+        id: "d4", date: "30/12 (三)", label: "Annupuri", accent: "linear-gradient(90deg, #00E676, #00B4FF)",
+        title: "Annupuri 親子寬道・雪景溫泉・15 人牛扒狂歡",
+        route: "Aozora → Annupuri → 雪景溫泉 → Luke's Alpine Club (15人)",
+        slots: [
+          { time: "09:30–12:15", type: "swappable", kind: "spot", optId: "spot_annupuri_snow", autoFamily: true, drive: "Aozora → Annupuri 約 15 分鐘" },
+          { time: "12:30–14:00", type: "swappable", kind: "food", optId: "annupuri_buffet", drive: "Annupuri 雪場旁步行 2 分鐘" },
+          { time: "14:30–16:45", type: "swappable", kind: "spot", optId: "spot_kanronomori_onsen", autoFamily: true, drive: "離 Annupuri 僅 5 分鐘車程！" },
+          { time: "19:00", type: "booked", tag: "💋 已預訂 19:00 · 15人", optId: "lukes_alpine", drive: "返回 Hirafu 車程約 15 分鐘" }
+        ]
+      },
+      {
+        id: "d5", date: "31/12 (四)", label: "Annupuri · NYE", accent: "linear-gradient(90deg, #00B4FF, #B5179E)",
+        title: "除夕粉雪補滑・Aozora 跨年圍爐・火把煙花倒數",
+        route: "Aozora → Annupuri → Aozora 圍爐 → NYE 火把煙花",
+        slots: [
+          { time: "09:45–12:15", type: "swappable", kind: "spot", optId: "spot_annupuri_snow", autoFamily: true, drive: "Aozora → Annupuri 15 分鐘（輕鬆補滑）" },
+          { time: "12:30–14:15", type: "swappable", kind: "food", optId: "annupuri_buffet", drive: "Annupuri 雪場自助午餐" },
+          { time: "15:00–17:00", type: "swappable", kind: "spot", optId: "alt_niseko_village", autoFamily: true, drive: "順路 8 分鐘逛童話木屋街買跨年小食" },
+          { time: "18:30–22:30", type: "swappable", kind: "food", optId: "home_nabe", drive: "返 Aozora 溫馨除夕圍爐！" },
+          { time: "23:15–00:15", type: "swappable", kind: "spot", optId: "spot_nye_fireworks", autoFamily: true, drive: "Hirafu 雪坡睇火把滑雪＋2027 零點煙花！" }
+        ]
+      },
+      {
+        id: "d6", date: "1/1 (五)", label: "Rusutsu", accent: "linear-gradient(90deg, #B5179E, #FF4DC4)",
+        title: "元旦留壽都夢幻旋轉木馬・親子玩雪＋波浪池",
+        route: "Aozora → Rusutsu 留壽都度假村 → Aozora",
+        slots: [
+          { time: "09:30–12:15", type: "swappable", kind: "spot", optId: "spot_rusutsu_carousel", autoFamily: true, drive: "Aozora → Rusutsu 約 40 分鐘（景色絕美）" },
+          { time: "12:30–14:00", type: "swappable", kind: "food", optId: "rusutsu_buffet", drive: "度假村內直接享用豐盛元旦自助餐" },
+          { time: "14:15–16:45", type: "swappable", kind: "spot", optId: "spot_rusutsu_gondola", autoFamily: true, drive: "纜車賞洞爺湖＋室內波浪泳池放電" },
+          { time: "19:00", type: "swappable", kind: "food", optId: "home_nabe", drive: "返 Aozora 40 分鐘・最後一晚舒心家常菜" }
+        ]
+      },
+      {
+        id: "d7", date: "2/1 (六)", label: "Departure", accent: "linear-gradient(90deg, #FF4DC4, #FFD60A, #00B4FF)",
+        title: "札幌最後掃貨美食・叮噹機場放電・CX583 返港",
+        route: "Aozora → 札幌市區 → 新千歲 CTS → 香港 HKG",
+        slots: [
+          { time: "09:00–11:15", type: "fixed", tag: "🚗 順路出發", name: "Check-out Aozora → 經中山峠前往札幌", desc: "順路遠望羊蹄山雪景，準時抵達札幌市區食 Lunch 掃手信！", drive: "Hirafu → 札幌約 2 小時", mapQ: "Sapporo Station" },
+          { time: "11:30–13:15", type: "swappable", kind: "food", optId: "sapporo_lunch", drive: "札幌站百貨區（食飯＋掃手信一站搞掂）" },
+          { time: "14:15–15:45", type: "swappable", kind: "spot", optId: "spot_cts_doraemon", autoFamily: true, drive: "札幌 → 新千歲機場約 45–50 分鐘" },
+          { time: "17:05–22:05", type: "fixed", tag: "✈️ 已確認航班", name: "CX583 札幌新千歲 → 香港 (HKG)", desc: "滿載粉雪回憶與手信，優雅飛返香港！", drive: "建議 15:00 前完成寄艙及退稅", mapQ: "New Chitose Airport International Terminal" }
+        ]
+      }
+    ];
+
+    // 載入用戶自選餐廳／熱點覆蓋
+    let overrides = {};
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) overrides = JSON.parse(saved);
+    } catch (_) {}
+
+    let activeDayFilter = "all";
+    let activeVaultFilter = "all";
+
+    function saveOverrides() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides)); } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function mapUrl(q) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    }
+
+    function getSlotOptId(dayId, slotIdx, defaultId) {
+      return overrides[`${dayId}_${slotIdx}`] || defaultId;
+    }
+
+    // 渲染 7 日彩虹行程
+    function renderPlan() {
+      const strip = document.getElementById("dayStrip");
+      strip.innerHTML = `
+        <button class="day-chip ${activeDayFilter === 'all' ? 'active' : ''}" data-day="all">🌈 全部 7 日</button>
+        ${DEFAULT_DAYS.map(d => `
+          <button class="day-chip ${activeDayFilter === d.id ? 'active' : ''}" data-day="${d.id}">${d.date.split(" ")[0]} ${d.label}</button>
+        `).join("")}
+      `;
+      strip.querySelectorAll(".day-chip").forEach(b => b.addEventListener("click", () => {
+        activeDayFilter = b.dataset.day;
+        renderPlan();
+      }));
+
+      const list = activeDayFilter === "all" ? DEFAULT_DAYS : DEFAULT_DAYS.filter(d => d.id === activeDayFilter);
+      const box = document.getElementById("daysContainer");
+
+      box.innerHTML = list.map(day => `
+        <article class="day-card" style="--day-accent:${day.accent}">
+          <div class="day-head">
+            <div>
+              <span class="day-badge">🏳️‍🌈 ${day.date} · ${day.label}</span>
+              <h2 class="day-title">${day.title}</h2>
+            </div>
+            <div class="day-route">🗺️ ${day.route}</div>
+          </div>
+
+          <div class="timeline">
+            ${day.slots.map((slot, sIdx) => {
+              const isBooked = slot.type === "booked";
+              const isFixed = slot.type === "fixed";
+              const isSwappable = slot.type === "swappable";
+              const optId = slot.optId ? getSlotOptId(day.id, sIdx, slot.optId) : null;
+              const opt = optId ? OPTIONS_DB[optId] : null;
+              const title = opt ? opt.name : slot.name;
+              const desc = opt ? opt.desc : slot.desc;
+              const mapQ = opt ? opt.mapQ : slot.mapQ;
+              const isCustomized = !!(overrides[`${day.id}_${sIdx}`] && overrides[`${day.id}_${sIdx}`] !== slot.optId);
+
+              return `
+                <div class="slot-item ${isBooked ? 'booked' : ''} ${slot.autoFamily ? 'family-auto' : ''}">
+                  <div class="slot-top">
+                    <div class="slot-tags">
+                      <span class="time-pill">🕒 ${slot.time}</span>
+                      ${isBooked ? `<span class="tag-booked">${slot.tag}</span>` : ''}
+                      ${isFixed ? `<span class="tag-booked" style="background:rgba(0,180,255,0.28);color:#A8EEFF;border:1px solid #00B4FF;">${slot.tag}</span>` : ''}
+                      ${slot.autoFamily ? `<span class="tag-family">👨‍👩‍👧 順路親子安排</span>` : ''}
+                      ${isSwappable ? `<span class="tag-swappable">${slot.kind === 'food' ? '🍽️ 可換餐廳' : '✨ 可換熱點'}${isCustomized ? ' · 已自選' : ''}</span>` : ''}
+                    </div>
+                  </div>
+                  <div class="slot-name">${title}</div>
+                  <div class="slot-desc">${desc}</div>
+                  <div class="slot-actions">
+                    <span class="drive-note">🚗 ${slot.drive}</span>
+                    <div class="btn-row">
+                      ${mapQ ? `<a href="${mapUrl(mapQ)}" target="_blank" rel="noopener noreferrer" class="btn-ghost">📍 Google Maps</a>` : ''}
+                      ${isSwappable ? `<button class="btn-glam swap-btn" data-dayid="${day.id}" data-sidx="${sIdx}" data-kind="${slot.kind}" data-def="${slot.optId}">💄 換${slot.kind === 'food' ? '餐廳' : '熱點'}</button>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      box.querySelectorAll(".swap-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openPicker(btn.dataset.dayid, Number(btn.dataset.sidx), btn.dataset.kind, btn.dataset.def);
+        });
+      });
+    }
+
+    // 打開「只換餐廳或熱點」選擇彈窗
+    function openPicker(dayId, sIdx, kind, defId) {
+      const day = DEFAULT_DAYS.find(d => d.id === dayId);
+      const currentId = getSlotOptId(dayId, sIdx, defId);
+      document.getElementById("modalTitle").textContent = kind === "food" ? "🍽️ 選擇／替換餐廳" : "✨ 選擇／替換順路親子熱點";
+      document.getElementById("modalSub").textContent = `${day.date} ${day.label} · 點一下即時更新行程！`;
+
+      const entries = Object.entries(OPTIONS_DB).filter(([_, v]) => v.kind === kind);
+      const body = document.getElementById("modalBody");
+      body.innerHTML = entries.map(([id, item]) => `
+        <button class="pick-option ${id === currentId ? 'selected' : ''}" data-pickid="${id}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <span style="font-size:11px;font-weight:800;color:#FFD60A;">📍 ${item.area}</span>
+            ${id === currentId ? '<span style="font-size:11px;font-weight:900;color:#00E676;">✓ 目前使用中</span>' : ''}
+          </div>
+          <div style="font-size:14.5px;font-weight:900;margin-bottom:3px;">${item.name}</div>
+          <div style="font-size:12px;color:#E4D2F0;">${item.desc}</div>
+        </button>
+      `).join("");
+
+      body.querySelectorAll(".pick-option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          overrides[`${dayId}_${sIdx}`] = btn.dataset.pickid;
+          saveOverrides();
+          closeModal();
+          renderPlan();
+          showToast(`🌈 已更新為：${OPTIONS_DB[btn.dataset.pickid].name.slice(0, 22)}！`);
+        });
+      });
+
+      document.getElementById("pickerModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("pickerModal").classList.add("hidden");
+    }
+
+    // 渲染「餐廳＆熱點自選庫」
+    function renderVault() {
+      const filters = [
+        { id: "all", lbl: "🌈 全部餐廳＆熱點" },
+        { id: "food", lbl: "🍽️ 精選餐廳" },
+        { id: "spot", lbl: "✨ 親子＆妖艷熱點" }
+      ];
+      const fBox = document.getElementById("vaultFilters");
+      fBox.innerHTML = filters.map(f => `
+        <button class="filter-pill ${activeVaultFilter === f.id ? 'active' : ''}" data-vf="${f.id}">${f.lbl}</button>
+      `).join("");
+      fBox.querySelectorAll(".filter-pill").forEach(b => b.addEventListener("click", () => {
+        activeVaultFilter = b.dataset.vf;
+        renderVault();
+      }));
+
+      const items = Object.entries(OPTIONS_DB).filter(([_, v]) => activeVaultFilter === "all" || v.kind === activeVaultFilter);
+      document.getElementById("vaultGrid").innerHTML = items.map(([_, item]) => `
+        <div class="vault-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:11px;font-weight:900;color:#FFD60A;">📍 ${item.area}</span>
+              <span class="tag-swappable">${item.kind === 'food' ? '🍽️ 餐廳' : '✨ 熱點'}</span>
+            </div>
+            <div style="font-size:15px;font-weight:900;margin-bottom:6px;color:#FFF;">${item.name}</div>
+            <div style="font-size:12.5px;color:#E4D2F0;">${item.desc}</div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <a href="${mapUrl(item.mapQ)}" target="_blank" rel="noopener noreferrer" class="btn-ghost">📍 Google Maps</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 主分頁切換
+    document.getElementById("tabPlanBtn").addEventListener("click", () => {
+      document.getElementById("tabPlanBtn").classList.add("active");
+      document.getElementById("tabVaultBtn").classList.remove("active");
+      document.getElementById("planSection").style.display = "block";
+      document.getElementById("vaultSection").style.display = "none";
+    });
+    document.getElementById("tabVaultBtn").addEventListener("click", () => {
+      document.getElementById("tabVaultBtn").classList.add("active");
+      document.getElementById("tabPlanBtn").classList.remove("active");
+      document.getElementById("planSection").style.display = "none";
+      document.getElementById("vaultSection").style.display = "block";
+      renderVault();
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("pickerModal").addEventListener("click", (e) => {
+      if (e.target.id === "pickerModal") closeModal();
+    });
+    document.getElementById("resetCustomBtn").addEventListener("click", () => {
+      overrides = {};
+      saveOverrides();
+      renderPlan();
+      showToast("✨ 已重設返原始推薦行程！");
+    });
+
+    renderPlan();
+  </script>
+</body>
+</html>
