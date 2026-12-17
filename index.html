@@ -397,6 +397,108 @@
     }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.20); }
 
+    /* 日本多地圖切換列 */
+    .map-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: 18px;
+      background: rgba(28, 12, 46, 0.85);
+      border: 1.5px solid rgba(0, 180, 255, 0.35);
+    }
+    .map-bar-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: #8BE9FD;
+    }
+    .map-bar-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .map-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .map-pill.active {
+      background: linear-gradient(90deg, #00B4FF, #B5179E, #FF1E56);
+      color: #FFF;
+      border-color: #FFD60A;
+      box-shadow: 0 3px 12px rgba(0, 180, 255, 0.35);
+    }
+    .map-tip-line {
+      width: 100%;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .map-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .btn-map-mini {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #E4D2F0;
+      transition: all 0.15s;
+    }
+    .btn-map-mini:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFF;
+    }
+    .btn-map-mini.preferred {
+      background: rgba(0, 180, 255, 0.24);
+      border-color: #00B4FF;
+      color: #FFFFFF;
+    }
+
+    /* 必食推介 & 網紅打卡秘技卡 */
+    .must-eat-box {
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(255, 123, 0, 0.18), rgba(255, 30, 86, 0.16));
+      border: 1px solid rgba(255, 214, 10, 0.42);
+      font-size: 12px;
+      color: #FFF3C4;
+      line-height: 1.5;
+    }
+    .must-eat-box strong { color: #FFD60A; }
+    .photo-tip-box {
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(255, 77, 196, 0.2), rgba(0, 180, 255, 0.18));
+      border: 1px solid rgba(255, 77, 196, 0.48);
+      font-size: 12px;
+      color: #FFE3F6;
+      line-height: 1.5;
+    }
+    .photo-tip-box strong { color: #FF8CE0; }
+    .tag-ig {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF1E56, #B5179E, #00B4FF);
+      color: #FFF;
+    }
+
     /* 餐廳＆熱點寶庫頁 */
     .filter-row {
       display: flex;
@@ -562,7 +664,14 @@
     <!-- 雙主頁切換：唯一行程表 vs 餐廳＆熱點寶庫 -->
     <div class="mode-bar">
       <button id="tabPlanBtn" class="mode-btn active">🏳️‍🌈 7 日彩虹親子行程</button>
-      <button id="tabVaultBtn" class="mode-btn">💋 餐廳＆打卡熱點自選庫</button>
+      <button id="tabVaultBtn" class="mode-btn">💋 餐廳必食＆網紅打卡庫</button>
+    </div>
+
+    <!-- 日本多地圖導航切換列（保留 Google Maps＋日本常用地圖） -->
+    <div class="map-bar">
+      <div class="map-bar-label">🗺️ 日本導航地圖偏好（每張卡都可直接撳 4 款地圖）：</div>
+      <div id="mapBarPills" class="map-bar-pills"></div>
+      <div class="map-tip-line">💡 小貼士：Naver Map 係韓國地圖；日本除 <strong>Google Maps</strong> 外，當地最準最常用係 <strong>Yahoo! MAP</strong>、<strong>Apple 地圖</strong> 同 <strong>NAVITIME</strong>！</div>
     </div>
 
     <!-- 行程檢視 -->
@@ -586,7 +695,7 @@
         <span style="background:#00B4FF"></span>
         <span style="background:#B5179E"></span>
       </div>
-      🏳️‍🌈 Niseko 2026–2027 Glam Pride Family Edition · 你揀過嘅餐廳／熱點會自動儲存喺手機！
+      🏳️‍🌈 Niseko 2026–2027 Glam Pride Family Edition · 你揀過嘅餐廳／熱點同地圖偏好會自動儲存喺手機！
       <div style="margin-top:8px;">
         <button id="resetCustomBtn" class="btn-ghost" style="font-size:11px;">🔄 重設為原始推薦行程</button>
       </div>
@@ -611,9 +720,38 @@
 
   <script>
     const STORAGE_KEY = "niseko_2026_glam_pride_v1";
+    const MAP_PREF_KEY = "niseko_2026_map_pref_v1";
+
+    // 日本適用 4 大地圖導航選項（保留 Google Maps + 日本常用地圖）
+    const MAP_PROVIDERS = [
+      {
+        id: "google",
+        label: "📍 Google Maps",
+        short: "📍 Google",
+        buildUrl: (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
+      },
+      {
+        id: "apple",
+        label: "🍎 Apple 地圖",
+        short: "🍎 Apple",
+        buildUrl: (q) => `https://maps.apple.com/?q=${encodeURIComponent(q)}`
+      },
+      {
+        id: "yahoo",
+        label: "🇯🇵 Yahoo! MAP",
+        short: "🇯🇵 Yahoo!",
+        buildUrl: (q, jpQ) => `https://map.yahoo.co.jp/search?q=${encodeURIComponent(jpQ || q)}`
+      },
+      {
+        id: "navitime",
+        label: "🚆 NAVITIME",
+        short: "🚆 NAVITIME",
+        buildUrl: (q, jpQ) => `https://japantravel.navitime.com/zh-tw/area/jp/search/?word=${encodeURIComponent(jpQ || q)}`
+      }
+    ];
 
     // =========================================================================
-    // 1. 精選餐廳 & 順路親子打卡熱點庫（只留餐廳或熱點選擇！）
+    // 1. 精選餐廳（附必食推介）& 順路親子／網紅打卡熱點庫（只留餐廳或熱點選擇！）
     // =========================================================================
     const OPTIONS_DB = {
       // --- 餐廳選項 (food) ---
@@ -621,173 +759,275 @@
         kind: "food", area: "Hirafu / Aozora",
         name: "🏠 Home 溫馨圍爐（Aozora 自煮北海道海鮮火鍋／壽喜燒）",
         desc: "喺 Kutchan 超市買齊毛蟹、北海道和牛同帶子，一家大小著住睡衣暖笠笠圍爐最舒服！",
-        mapQ: "Aozora Niseko Hirafu"
+        mustEat: "俱知安 MaxValu／Lucky 超市必掃：熟北海道毛蟹、A5 和牛壽喜燒薄片、大粒刺身級帶子、北海道甜粟米、四葉鮮奶！",
+        mapQ: "Aozora Niseko Hirafu",
+        jpQ: "ニセコ ひらふ マックスバリュ倶知安店"
       },
       aeon_mall: {
         kind: "food", area: "Chitose / 順路",
         name: "🛒 Aeon Mall（千歲／俱知安順路補貨＋美食廣場）",
         desc: "落機順路食拉麵／壽司兼入齊幾日早餐牛奶、士多啤梨、零食同暖包！",
-        mapQ: "AEON Chitose Hokkaido"
+        mustEat: "北海道濃郁鮮奶布甸、即炸男爵薯餅、當季北海道士多啤梨、十勝炭燒豚丼、現烤牛角包！",
+        mapQ: "AEON Chitose Hokkaido",
+        jpQ: "イオン千歳店 北海道"
       },
       ph_lounge: {
         kind: "food", area: "Hanazono",
         name: "🍽️ Semi Buffet @ The Lounge, Park Hyatt Hanazono（12:30 已訂）",
         desc: "柏悅酒店華麗雪景半自助午餐，甜品檯同熱食一流，大人影靚相小朋友食得開心！",
-        mapQ: "Park Hyatt Niseko Hanazono"
+        mustEat: "Pierre Hermé 聯乘馬卡龍與法式酥點、北海道鮮奶巴斯克芝士蛋糕、慢煮北海道牛肉主菜、龍蝦濃湯！",
+        igSpot: true,
+        photoTip: "落地大玻璃＋巨型壁爐位超妖艷！影甜品檯同窗外花園粉雪同框，IG 讚爆！",
+        mapQ: "Park Hyatt Niseko Hanazono",
+        jpQ: "パーク ハイアット ニセコ HANAZONO"
       },
       hanazono_fc: {
         kind: "food", area: "Hanazono",
         name: "🍽️ Hanazono EDGE / 308 Food Court",
         desc: "滑完雪直接入去食北海道濃湯拉麵、炸豬扒咖喱、熱朱古力，座位多唔使等！",
-        mapQ: "Hanazono EDGE Niseko"
+        mustEat: "北海道蟹肉味噌拉麵、酥脆北海道炸豬扒咖喱飯、特濃棉花糖熱朱古力、和牛漢堡！",
+        mapQ: "Hanazono EDGE Niseko",
+        jpQ: "ニセコHANAZONOリゾート EDGE"
       },
       azabu_omakase: {
         kind: "food", area: "Hirafu / Hanazono",
         name: "🍣 Omakase (AZABU) 19:15 · 8人已訂",
         desc: "高顏值日式發辦壽司晚宴，時令北海道海膽、拖羅與清酒配搭，妖艷微醺之夜！",
-        mapQ: "Azabu Niseko"
+        mustEat: "北海道馬糞海膽手卷、時令本鮪大拖羅、炙燒喜知次 (Kinki)、北海道甜蝦刺身配十四代／地酒 Pairing！",
+        mapQ: "Azabu Niseko",
+        jpQ: "鮨 麻布 ニセコ"
       },
       annupuri_buffet: {
         kind: "food", area: "Annupuri",
         name: "🍽️ Buffet - Annupuri（Nook / Northern Resort）",
         desc: "雪場旁豐盛自助午餐，有熱湯、北海道咖喱、烤雞與甜品，親子長輩最啱！",
-        mapQ: "Niseko Northern Resort Annupuri"
+        mustEat: "北海道蔬菜湯咖喱、成吉思汗風味烤肉、香甜玉米忌廉濃湯、北海道鮮奶軟雪糕！",
+        mapQ: "Niseko Northern Resort Annupuri",
+        jpQ: "ニセコノーザンリゾート・アンヌプリ"
       },
       lukes_alpine: {
         kind: "food", area: "Hirafu",
         name: "🥩 Steak House - Luke's Alpine Club 19:00 · 15人已訂",
         desc: "全團 15 人熱鬧包場感牛扒屋！炭烤北海道和牛、羊架同紅酒，氣氛滿分！",
-        mapQ: "Luke's Alpine Club Niseko"
+        mustEat: "炭烤北海道白老牛／十勝和牛肋眼扒、迷迭香烤羊架、黑松露脆薯條、芝士焗北海道生蠔！",
+        mapQ: "Luke's Alpine Club Niseko",
+        jpQ: "Luke's Alpine Club ニセコ"
       },
       rusutsu_buffet: {
         kind: "food", area: "Rusutsu",
         name: "🍽️ Rusutsu Resort Buffet（Octoberfest / Kazahana）",
         desc: "留壽都度假村超人氣自助餐，北海道海鮮、蟹腳、兒童專區甜品一應俱全！",
-        mapQ: "Rusutsu Resort Hokkaido"
+        mustEat: "任食北海道長腳蟹腳、即燒大帆立貝、留壽都高原豚肉鐵板燒、羊蹄山鮮奶雪糕＆朱古力噴泉！",
+        mapQ: "Rusutsu Resort Hokkaido",
+        jpQ: "ルスツリゾート 北海道"
       },
       sapporo_lunch: {
         kind: "food", area: "Sapporo",
         name: "🛒 Sapporo 札幌站美食＆手信（Stellar Place / 拉麵共和國）",
-        desc: "臨走前喺札幌站食碗正宗味噌拉麵或湯咖喱，順手掃齊六花亭、白色戀人！",
-        mapQ: "Sapporo Stellar Place"
+        desc: "臨走前喺札幌站食碗正宗味噌拉麵或迴轉壽司，順手掃齊六花亭、白色戀人！",
+        mustEat: "根室花丸迴轉壽司（必點雙層帶子！）、札幌濃郁味噌拉麵、六花亭朗姆提子餅、LeTAO 雙層芝士蛋糕！",
+        mapQ: "Sapporo Stellar Place",
+        jpQ: "札幌ステラプレイス"
       },
-      // --- 可替換／加選備用人氣餐廳 ---
+      // --- 可替換／加選人氣＆網紅餐廳 ---
       alt_an_dining: {
         kind: "food", area: "Hirafu",
         name: "✨ An Dining（Ki Niseko 現代北海道料理）",
         desc: "Hirafu 纜車站旁高質感餐廳，主打北海道和牛漢堡、蟹肉意粉，親子友善！",
-        mapQ: "An Dining Ki Niseko"
+        mustEat: "招牌北海道和牛芝士漢堡、紅雪蟹肉忌廉意粉、爐烤北海道有機根菜沙律！",
+        mapQ: "An Dining Ki Niseko",
+        jpQ: "杏ダイニング 木ニセコ"
       },
       alt_kumo: {
         kind: "food", area: "Hirafu",
         name: "✨ Kumo Restaurant（Skye Niseko 景觀居酒屋）",
         desc: "落地大玻璃望雪山夜景，串燒、天婦羅、兒童烏冬全部高水準！",
-        mapQ: "Kumo Restaurant Niseko"
+        mustEat: "炭火和牛＆雞皮串燒、北海道超甜粟米天婦羅、鮮蝦天婦羅烏冬（小朋友最愛）、柚子 Highball！",
+        igSpot: true,
+        photoTip: "傍晚藍調時刻坐窗邊，望住 Hirafu 亮燈雪道舉杯打卡超有電影感！",
+        mapQ: "Kumo Restaurant Niseko",
+        jpQ: "雲レストラン スカイニセコ"
       },
       alt_niseko_pizza: {
         kind: "food", area: "Hirafu",
         name: "🍕 Niseko Pizza（Hirafu 窯烤薄餅＆意粉）",
         desc: "離 Aozora 近，即烤北海道芝士薄餅＋意粉，唔想煮飯時嘅最輕鬆親子選擇！",
-        mapQ: "Niseko Pizza Hirafu"
+        mustEat: "北海道四重芝士配蜂蜜窯烤薄餅 (Quattro Formaggi)、白醬北海道海鮮意粉、自家製 Tiramisu！",
+        mapQ: "Niseko Pizza Hirafu",
+        jpQ: "ニセコピザ ひらふ"
       },
       alt_rakuichi: {
         kind: "food", area: "Annupuri",
-        name: "🍜 樂一蕎麥麵 Rakuichi Soba（Annupuri 名店）",
-        desc: "二世古傳奇手打蕎麥麵配酥脆天婦羅，離 Annupuri 雪場僅 5 分鐘車程。",
-        mapQ: "Rakuichi Soba Niseko"
+        name: "🍜 樂一蕎麥麵 Rakuichi Soba（Annupuri 傳奇名店）",
+        desc: "二世古米芝蓮級傳奇手打蕎麥麵，離 Annupuri 雪場僅 5 分鐘車程。",
+        mustEat: "現打十割冷蕎麥麵、北海道大蝦＋舞茸天婦羅盛合、暖胃鴨肉南蠻熱蕎麥！",
+        mapQ: "Rakuichi Soba Niseko",
+        jpQ: "手打ち蕎麦 楽一 ニセコ"
       },
       alt_bangbang: {
         kind: "food", area: "Hirafu",
         name: "🔥 阿武茶 / Bang Bang 炭火燒鳥居酒屋",
         desc: "Hirafu 超人氣老牌居酒屋，串燒、壽喜燒鍋熱辣辣超有氣氛！",
-        mapQ: "Niseko Bang Bang Hirafu"
+        mustEat: "炭火豚五花＆雞肉軟骨串、北海道原條烤花魚 (Hokke)、招牌鐵板煎餃子、溫熱地酒！",
+        mapQ: "Niseko Bang Bang Hirafu",
+        jpQ: "ニセコ バンバン ひらふ"
+      },
+      alt_graubunden: {
+        kind: "food", area: "Hirafu",
+        name: "🥪 Graubunden（二世古傳奇網紅木屋三文治＆甜品屋）",
+        desc: "IG 爆紅雪地小木屋 Café！每日新鮮焗製超厚三文治、Bagel 同自家製蛋糕。",
+        mustEat: "超厚煙燻三文魚忌廉芝士 Bagel、招牌焦糖核桃批、熱辣辣蘋果批配北海道雪糕！",
+        igSpot: true,
+        photoTip: "雪地木屋門牌＋滿滿積雪窗台影手拎巨型 Bagel，充滿童話文青感！",
+        mapQ: "Graubunden Niseko",
+        jpQ: "グラウビュンデン ニセコ"
+      },
+      alt_sprout_cafe: {
+        kind: "food", area: "Kutchan / 順路",
+        name: "☕ Sprout Cafe（俱知安最紅雪地職人烘豆咖啡館）",
+        desc: "二世古滑雪界無人唔識嘅網紅木系 Café，自家烘焙咖啡香氣四溢！",
+        mustEat: "自家烘焙北海道鮮奶 Flat White、每日限量暖笠笠肉桂捲、濃郁熱朱古力！",
+        igSpot: true,
+        photoTip: "站喺門外雪牆前影拉花咖啡杯，極簡日系雪國質感滿分！",
+        mapQ: "Sprout Cafe Kutchan Niseko",
+        jpQ: "スプラウト 倶知安"
       },
       alt_soup_curry: {
         kind: "food", area: "Sapporo",
         name: "🍛 Garaku / Suage+ 札幌人氣湯咖喱",
-        desc: "札幌必食招牌濃郁雞腿蔬菜湯咖喱，可選免辣兒童版！",
-        mapQ: "Soup Curry Garaku Sapporo"
+        desc: "札幌必食招牌濃郁雞腿蔬菜湯咖喱，可選 0 辣兒童版！",
+        mustEat: "炭烤嫩雞腿＋炸北海道蔬菜湯咖喱、炙燒芝士薑黃飯、北海道乳酪 Lassi！",
+        mapQ: "Soup Curry Garaku Sapporo",
+        jpQ: "スープカレー GARAKU 札幌"
       },
 
-      // --- 順路親子＆妖艷打卡熱點 (spot) ---
+      // --- 順路親子＆網紅妖艷打卡熱點 (spot) ---
       spot_hanazono_tube: {
         kind: "spot", area: "Hanazono",
         name: "🌈 Hanazono Tube Park 雪圈樂園＋彩虹魔毯初級區",
         desc: "唔使學滑雪都可以坐大雪圈極速滑落雪坡！大人細路笑到停唔到，影相極靚！",
-        mapQ: "Niseko Hanazono Resort"
+        mapQ: "Niseko Hanazono Resort",
+        jpQ: "ニセコHANAZONOリゾート"
       },
       spot_mountain_lights: {
         kind: "spot", area: "Hanazono",
         name: "✨ Mountain Lights 夢幻雪地霓虹光影展（黃昏限定）",
         desc: "超過 18 萬顆發光光纖點亮整片粉雪山坡，如彩虹極光般妖艷夢幻，必打卡！",
-        mapQ: "Mountain Lights Niseko Hanazono"
+        igSpot: true,
+        photoTip: "16:30–17:30 藍調時刻坐纜車俯拍整片七彩雪山光海，開人像模式影剪影靚到窒息！",
+        mapQ: "Mountain Lights Niseko Hanazono",
+        jpQ: "マウンテンライツ ニセコHANAZONO"
       },
       spot_hanazono_gondola: {
         kind: "spot", area: "Hanazono",
         name: "🚡 Symphony Gondola 暖廂纜車賞羊蹄山雪景",
         desc: "超舒適全封閉纜車直上雪峰，唔滑雪嘅長輩小朋友都可以優雅嘆靚景！",
-        mapQ: "Hanazono Symphony Gondola"
+        mapQ: "Hanazono Symphony Gondola",
+        jpQ: "HANAZONOシンフォニーゴンドラ"
       },
       spot_milk_kobo: {
         kind: "spot", area: "Hirafu / 順路",
-        name: "🍦 高橋牧場 Milk Kobo（超濃鮮奶泡芙＋雪糕＋羊蹄山打卡框）",
-        desc: "二世古必去親子聖地！即唧脆皮忌廉泡芙、芝士撻配超壯觀羊蹄山雪景！",
-        mapQ: "Niseko Takahashi Dairy Farm Milk Kobo"
+        name: "🍦 高橋牧場 Milk Kobo（超濃鮮奶泡芙＋羊蹄山打卡框）",
+        desc: "二世古必去親子兼網紅聖地！即唧脆皮忌廉泡芙配超壯觀羊蹄山雪景！",
+        mustEat: "即唧酥脆鮮奶泡芙、北海道濃郁軟雪糕、溫熱流心芝士撻、樽裝牧場鮮奶！",
+        igSpot: true,
+        photoTip: "雪地巨型乾草卷＋羊蹄山打卡框係二世古 No.1 IG 機位！手舉泡芙同羊蹄山合照必影！",
+        mapQ: "Niseko Takahashi Dairy Farm Milk Kobo",
+        jpQ: "ニセコ高橋牧場 ミルク工房"
       },
       spot_annupuri_snow: {
         kind: "spot", area: "Annupuri",
         name: "🏂 Annupuri 寬闊粉雪道＋親子玩雪堆雪人區",
         desc: "二世古坡度最溫和、最開揚嘅雪區，新手同小朋友練習完全零壓力！",
-        mapQ: "Niseko Annupuri International Ski Area"
+        mapQ: "Niseko Annupuri International Ski Area",
+        jpQ: "ニセコアンヌプリ国際スキー場"
       },
       spot_kanronomori_onsen: {
         kind: "spot", area: "Annupuri",
         name: "♨️ 甘露之森 / 湯心亭 露天雪景溫泉（離雪場 5 分鐘）",
         desc: "飄雪底下浸暖笠笠天然溫泉！滑完雪成家鬆一鬆，紅粉緋緋去食 Luke's 牛扒！",
-        mapQ: "Niseko Kanronomori Onsen"
+        mapQ: "Niseko Kanronomori Onsen",
+        jpQ: "ニセコ昆布温泉 ホテル甘露の森"
       },
       spot_nye_fireworks: {
         kind: "spot", area: "Hirafu / Annupuri",
         name: "🎆 NYE 跨年火把滑雪巡遊 (Torchlight Parade) ＋ 零點煙花倒數",
         desc: "二世古一年一度最妖艷華麗跨年盛事！過百位滑雪教練手舉火把滑落雪山再放煙花！",
-        mapQ: "Niseko Grand Hirafu"
+        igSpot: true,
+        photoTip: "23:45 企喺 Hirafu 雪坡底正前方，開 0.5x 廣角影火把 S 型長龍＋零點煙花大爆發！",
+        mapQ: "Niseko Grand Hirafu",
+        jpQ: "ニセコ東急 グラン・ヒラフ"
       },
       spot_rusutsu_carousel: {
         kind: "spot", area: "Rusutsu",
         name: "🎠 留壽都夢幻雙層旋轉木馬（免費！）＋蠟筆小新玩雪樂園",
         desc: "度假村室內華麗雙層旋轉木馬免費任坐＋超多親子雪地玩具、雪地電單車！",
-        mapQ: "Rusutsu Resort Merry-go-round"
+        igSpot: true,
+        photoTip: "金色華麗雙層旋轉木馬開燈超浮誇妖艷！上二樓欄杆低角度影全身似拍 MV！",
+        mapQ: "Rusutsu Resort Merry-go-round",
+        jpQ: "ルスツリゾート メリーゴーランド"
       },
       spot_rusutsu_gondola: {
         kind: "spot", area: "Rusutsu",
         name: "🏔️ 留壽都 West Mt. 觀景纜車＋室內溫水波浪泳池",
         desc: "上山 360 度遠眺羊蹄山同洞爺湖，落山可帶小朋友去室內恆溫波浪池放電！",
-        mapQ: "Rusutsu Resort Ski Area"
+        mapQ: "Rusutsu Resort Ski Area",
+        jpQ: "ルスツリゾートスキー場"
       },
       spot_cts_doraemon: {
         kind: "spot", area: "New Chitose Airport",
         name: "🐱 新千歲機場 Doraemon 叮噹樂園＋Royce 朱古力世界",
         desc: "上 CX583 機前最後 1.5 小時黃金放電站！睇即製朱古力工廠兼買最後一轉手信！",
-        mapQ: "New Chitose Airport Royce Chocolate World"
+        mustEat: "機場必掃：Kinotoya 招牌極上芝士撻、北菓樓夢不思議泡芙、LeTAO 機場限定雪糕、Royce 生朱古力！",
+        mapQ: "New Chitose Airport Royce Chocolate World",
+        jpQ: "新千歳空港 ロイズチョコレートワールド"
       },
-      // --- 備用可替換熱點 ---
+      // --- 備用可替換＆網紅爆款打卡熱點 ---
+      ig_yotei_road: {
+        kind: "spot", area: "Hirafu / 順路",
+        name: "📸 二世古「羊蹄山筆直雪道」網紅公路（Hirafu 十字路口／雙子樹）",
+        desc: "小紅書＆IG 洗版級機位！筆直雪路正對巨型「蝦夷富士」羊蹄山，震撼度 100 分！",
+        igSpot: true,
+        photoTip: "用手機 3x 長焦鏡企喺安全行人路影過去，背景羊蹄山會瞬間放大超震撼！（注意車輛安全）",
+        mapQ: "Hirafu Welcome Center Yotei View",
+        jpQ: "ひらふウェルカムセンター 羊蹄山"
+      },
+      ig_rusutsu_lights: {
+        kind: "spot", area: "Rusutsu",
+        name: "📸 留壽都 Stardust Avenue 25 萬顆彩虹燈海長廊",
+        desc: "留壽都冬季限定超夢幻彩虹霓虹雪地燈海，同我哋嘅彩虹妖艷主題絕配！",
+        igSpot: true,
+        photoTip: "16:30 亮燈後行入彩虹拱門中央開閃光燈影人像，雪花加霓虹燈海似足時尚雜誌封面！",
+        mapQ: "Rusutsu Resort Stardust Avenue",
+        jpQ: "ルスツリゾート スターダストアベニュー"
+      },
+      alt_hirafu_foodtruck: {
+        kind: "spot", area: "Hirafu",
+        name: "🍸 Bar Gyu+ 二世古最紅「紅色可樂雪櫃門」秘密酒吧＆霓虹美食車",
+        desc: "要拉開迷你紅色復古可樂雪櫃門先入到去嘅傳奇酒吧，加埋附近霓虹美食車，妖艷冬夜必蒲！",
+        mustEat: "Bar Gyu+ 招牌北海道威士忌雞尾酒／無酒精 Mocktail；旁邊美食車必食和牛串燒同熱紅酒！",
+        igSpot: true,
+        photoTip: "必拍「單手拉開雪地迷你紅色雪櫃門」打卡照，夜晚打燈超搶眼！",
+        mapQ: "Bar Gyu+ Niseko",
+        jpQ: "バー ギュウプラス ニセコ"
+      },
       alt_niseko_village: {
         kind: "spot", area: "Niseko Village",
         name: "🦌 Niseko Village 馴鹿雪橇＆童話木屋購物街",
         desc: "歐陸童話風木屋街，可預約馴鹿拉雪橇同買可愛北海道手作精品！",
-        mapQ: "The Village Niseko"
-      },
-      alt_hirafu_foodtruck: {
-        kind: "spot", area: "Hirafu",
-        name: "🍸 Hirafu 霓虹雪地酒吧＆美食車市集（Gypsy / Bar Gyu+）",
-        desc: "打卡二世古最紅「紅色雪櫃門」秘密酒吧與霓虹夜色美食車，充滿妖艷冬夜氛圍！",
-        mapQ: "Bar Gyu+ Niseko"
+        igSpot: true,
+        photoTip: "黃昏木屋街暖黃燈串著燈時影馴鹿同雪屋，似置身北歐聖誕村！",
+        mapQ: "The Village Niseko",
+        jpQ: "ザ・ヴィレッジ ニセコビレッジ"
       },
       alt_fukidashi: {
         kind: "spot", area: "Kyogoku / 順路",
         name: "💧 京極名水公園（羊蹄山天然雪融湧泉打卡）",
         desc: "回札幌順路景點，雪景中睇清澈不結冰嘅翡翠泉水，空氣超清新！",
-        mapQ: "Fukidashi Park Kyogoku"
+        igSpot: true,
+        photoTip: "白雪覆蓋嘅朱紅色小橋配翡翠藍湧泉，色差極靚！",
+        mapQ: "Fukidashi Park Kyogoku",
+        jpQ: "ふきだし公園 京極町"
       }
     };
 
@@ -800,9 +1040,9 @@
         title: "抵達北海道・順路掃貨入住 Aozora",
         route: "香港 HKG → 新千歲 CTS → Aeon Mall → Aozora Hirafu",
         slots: [
-          { time: "10:25–15:55", type: "fixed", tag: "✈️ 已確認航班", name: "CX584 香港直飛札幌新千歲 (CTS)", desc: "抵埗後領取行李及雪具，準備乘專車／租車前往二世古！", drive: "飛行約 4.5 小時", mapQ: "New Chitose Airport" },
+          { time: "10:25–15:55", type: "fixed", tag: "✈️ 已確認航班", name: "CX584 香港直飛札幌新千歲 (CTS)", desc: "抵埗後領取行李及雪具，準備乘專車／租車前往二世古！", drive: "飛行約 4.5 小時", mapQ: "New Chitose Airport", jpQ: "新千歳空港" },
           { time: "16:45–18:00", type: "swappable", kind: "food", optId: "aeon_mall", drive: "機場出發約 15 分鐘（順路補貨）" },
-          { time: "20:00", type: "fixed", tag: "🏠 固定住宿", name: "Check-in Aozora Niseko", desc: "安頓行李、整頓滑雪裝備，早點休息迎接翌朝粉雪！", drive: "千歲 → Hirafu 車程約 2 小時", mapQ: "Aozora Niseko" }
+          { time: "20:00", type: "fixed", tag: "🏠 固定住宿", name: "Check-in Aozora Niseko", desc: "安頓行李、整頓滑雪裝備，早點休息迎接翌朝粉雪！", drive: "千歲 → Hirafu 車程約 2 小時", mapQ: "Aozora Niseko", jpQ: "Aozora Niseko ひらふ" }
         ]
       },
       {
@@ -845,19 +1085,19 @@
         slots: [
           { time: "09:45–12:15", type: "swappable", kind: "spot", optId: "spot_annupuri_snow", autoFamily: true, drive: "Aozora → Annupuri 15 分鐘（輕鬆補滑）" },
           { time: "12:30–14:15", type: "swappable", kind: "food", optId: "annupuri_buffet", drive: "Annupuri 雪場自助午餐" },
-          { time: "15:00–17:00", type: "swappable", kind: "spot", optId: "alt_niseko_village", autoFamily: true, drive: "順路 8 分鐘逛童話木屋街買跨年小食" },
+          { time: "15:00–17:00", type: "swappable", kind: "spot", optId: "ig_yotei_road", autoFamily: true, drive: "順路影羊蹄山日落網紅公路（可換童話木屋街）" },
           { time: "18:30–22:30", type: "swappable", kind: "food", optId: "home_nabe", drive: "返 Aozora 溫馨除夕圍爐！" },
           { time: "23:15–00:15", type: "swappable", kind: "spot", optId: "spot_nye_fireworks", autoFamily: true, drive: "Hirafu 雪坡睇火把滑雪＋2027 零點煙花！" }
         ]
       },
       {
         id: "d6", date: "1/1 (五)", label: "Rusutsu", accent: "linear-gradient(90deg, #B5179E, #FF4DC4)",
-        title: "元旦留壽都夢幻旋轉木馬・親子玩雪＋波浪池",
+        title: "元旦留壽都夢幻旋轉木馬・親子玩雪＋彩虹燈海",
         route: "Aozora → Rusutsu 留壽都度假村 → Aozora",
         slots: [
           { time: "09:30–12:15", type: "swappable", kind: "spot", optId: "spot_rusutsu_carousel", autoFamily: true, drive: "Aozora → Rusutsu 約 40 分鐘（景色絕美）" },
           { time: "12:30–14:00", type: "swappable", kind: "food", optId: "rusutsu_buffet", drive: "度假村內直接享用豐盛元旦自助餐" },
-          { time: "14:15–16:45", type: "swappable", kind: "spot", optId: "spot_rusutsu_gondola", autoFamily: true, drive: "纜車賞洞爺湖＋室內波浪泳池放電" },
+          { time: "14:15–16:45", type: "swappable", kind: "spot", optId: "ig_rusutsu_lights", autoFamily: true, drive: "纜車賞景＋黃昏 16:30 彩虹燈海打卡！" },
           { time: "19:00", type: "swappable", kind: "food", optId: "home_nabe", drive: "返 Aozora 40 分鐘・最後一晚舒心家常菜" }
         ]
       },
@@ -866,19 +1106,22 @@
         title: "札幌最後掃貨美食・叮噹機場放電・CX583 返港",
         route: "Aozora → 札幌市區 → 新千歲 CTS → 香港 HKG",
         slots: [
-          { time: "09:00–11:15", type: "fixed", tag: "🚗 順路出發", name: "Check-out Aozora → 經中山峠前往札幌", desc: "順路遠望羊蹄山雪景，準時抵達札幌市區食 Lunch 掃手信！", drive: "Hirafu → 札幌約 2 小時", mapQ: "Sapporo Station" },
+          { time: "09:00–11:15", type: "fixed", tag: "🚗 順路出發", name: "Check-out Aozora → 經中山峠前往札幌", desc: "順路遠望羊蹄山雪景，準時抵達札幌市區食 Lunch 掃手信！", drive: "Hirafu → 札幌約 2 小時", mapQ: "Sapporo Station", jpQ: "札幌駅" },
           { time: "11:30–13:15", type: "swappable", kind: "food", optId: "sapporo_lunch", drive: "札幌站百貨區（食飯＋掃手信一站搞掂）" },
           { time: "14:15–15:45", type: "swappable", kind: "spot", optId: "spot_cts_doraemon", autoFamily: true, drive: "札幌 → 新千歲機場約 45–50 分鐘" },
-          { time: "17:05–22:05", type: "fixed", tag: "✈️ 已確認航班", name: "CX583 札幌新千歲 → 香港 (HKG)", desc: "滿載粉雪回憶與手信，優雅飛返香港！", drive: "建議 15:00 前完成寄艙及退稅", mapQ: "New Chitose Airport International Terminal" }
+          { time: "17:05–22:05", type: "fixed", tag: "✈️ 已確認航班", name: "CX583 札幌新千歲 → 香港 (HKG)", desc: "滿載粉雪回憶與手信，優雅飛返香港！", drive: "建議 15:00 前完成寄艙及退稅", mapQ: "New Chitose Airport International Terminal", jpQ: "新千歳空港 国際線ターミナル" }
         ]
       }
     ];
 
-    // 載入用戶自選餐廳／熱點覆蓋
+    // 載入用戶自選餐廳／熱點覆蓋與地圖偏好
     let overrides = {};
+    let preferredMap = "google";
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) overrides = JSON.parse(saved);
+      const savedMap = localStorage.getItem(MAP_PREF_KEY);
+      if (savedMap && MAP_PROVIDERS.some(m => m.id === savedMap)) preferredMap = savedMap;
     } catch (_) {}
 
     let activeDayFilter = "all";
@@ -886,6 +1129,10 @@
 
     function saveOverrides() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides)); } catch (_) {}
+    }
+
+    function saveMapPref() {
+      try { localStorage.setItem(MAP_PREF_KEY, preferredMap); } catch (_) {}
     }
 
     function showToast(msg) {
@@ -896,8 +1143,38 @@
       window._t = setTimeout(() => el.classList.add("hidden"), 3000);
     }
 
-    function mapUrl(q) {
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    function renderMapBar() {
+      const box = document.getElementById("mapBarPills");
+      box.innerHTML = MAP_PROVIDERS.map(m => `
+        <button class="map-pill ${preferredMap === m.id ? 'active' : ''}" data-mapid="${m.id}">${m.label}</button>
+      `).join("");
+      box.querySelectorAll(".map-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          preferredMap = btn.dataset.mapid;
+          saveMapPref();
+          renderMapBar();
+          renderPlan();
+          if (document.getElementById("vaultSection").style.display !== "none") renderVault();
+          const chosen = MAP_PROVIDERS.find(m => m.id === preferredMap);
+          showToast(`🗺️ 已切換首選導航：${chosen.label}`);
+        });
+      });
+    }
+
+    function renderMapButtons(mapQ, jpQ) {
+      if (!mapQ) return "";
+      // 把首選地圖排第一並亮燈，其餘 3 款並排方便隨時按！
+      const sorted = [
+        ...MAP_PROVIDERS.filter(m => m.id === preferredMap),
+        ...MAP_PROVIDERS.filter(m => m.id !== preferredMap)
+      ];
+      return `
+        <div class="map-btn-group">
+          ${sorted.map(m => `
+            <a href="${m.buildUrl(mapQ, jpQ)}" target="_blank" rel="noopener noreferrer" class="btn-map-mini ${m.id === preferredMap ? 'preferred' : ''}">${m.short}</a>
+          `).join("")}
+        </div>
+      `;
     }
 
     function getSlotOptId(dayId, slotIdx, defaultId) {
@@ -941,6 +1218,10 @@
               const title = opt ? opt.name : slot.name;
               const desc = opt ? opt.desc : slot.desc;
               const mapQ = opt ? opt.mapQ : slot.mapQ;
+              const jpQ = opt ? opt.jpQ : slot.jpQ;
+              const mustEat = opt && opt.mustEat ? opt.mustEat : "";
+              const photoTip = opt && opt.photoTip ? opt.photoTip : "";
+              const isIg = !!(opt && opt.igSpot);
               const isCustomized = !!(overrides[`${day.id}_${sIdx}`] && overrides[`${day.id}_${sIdx}`] !== slot.optId);
 
               return `
@@ -951,15 +1232,18 @@
                       ${isBooked ? `<span class="tag-booked">${slot.tag}</span>` : ''}
                       ${isFixed ? `<span class="tag-booked" style="background:rgba(0,180,255,0.28);color:#A8EEFF;border:1px solid #00B4FF;">${slot.tag}</span>` : ''}
                       ${slot.autoFamily ? `<span class="tag-family">👨‍👩‍👧 順路親子安排</span>` : ''}
+                      ${isIg ? `<span class="tag-ig">📸 網紅打卡</span>` : ''}
                       ${isSwappable ? `<span class="tag-swappable">${slot.kind === 'food' ? '🍽️ 可換餐廳' : '✨ 可換熱點'}${isCustomized ? ' · 已自選' : ''}</span>` : ''}
                     </div>
                   </div>
                   <div class="slot-name">${title}</div>
                   <div class="slot-desc">${desc}</div>
+                  ${mustEat ? `<div class="must-eat-box"><strong>🔥 必食推介：</strong>${mustEat}</div>` : ''}
+                  ${photoTip ? `<div class="photo-tip-box"><strong>📸 打卡秘技：</strong>${photoTip}</div>` : ''}
                   <div class="slot-actions">
                     <span class="drive-note">🚗 ${slot.drive}</span>
                     <div class="btn-row">
-                      ${mapQ ? `<a href="${mapUrl(mapQ)}" target="_blank" rel="noopener noreferrer" class="btn-ghost">📍 Google Maps</a>` : ''}
+                      ${renderMapButtons(mapQ, jpQ)}
                       ${isSwappable ? `<button class="btn-glam swap-btn" data-dayid="${day.id}" data-sidx="${sIdx}" data-kind="${slot.kind}" data-def="${slot.optId}">💄 換${slot.kind === 'food' ? '餐廳' : '熱點'}</button>` : ''}
                     </div>
                   </div>
@@ -981,19 +1265,21 @@
     function openPicker(dayId, sIdx, kind, defId) {
       const day = DEFAULT_DAYS.find(d => d.id === dayId);
       const currentId = getSlotOptId(dayId, sIdx, defId);
-      document.getElementById("modalTitle").textContent = kind === "food" ? "🍽️ 選擇／替換餐廳" : "✨ 選擇／替換順路親子熱點";
+      document.getElementById("modalTitle").textContent = kind === "food" ? "🍽️ 選擇／替換餐廳（附必食推介）" : "✨ 選擇／替換親子＆網紅打卡熱點";
       document.getElementById("modalSub").textContent = `${day.date} ${day.label} · 點一下即時更新行程！`;
 
       const entries = Object.entries(OPTIONS_DB).filter(([_, v]) => v.kind === kind);
       const body = document.getElementById("modalBody");
       body.innerHTML = entries.map(([id, item]) => `
         <button class="pick-option ${id === currentId ? 'selected' : ''}" data-pickid="${id}">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-            <span style="font-size:11px;font-weight:800;color:#FFD60A;">📍 ${item.area}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:800;color:#FFD60A;">📍 ${item.area} ${item.igSpot ? '· 📸 網紅打卡' : ''}</span>
             ${id === currentId ? '<span style="font-size:11px;font-weight:900;color:#00E676;">✓ 目前使用中</span>' : ''}
           </div>
           <div style="font-size:14.5px;font-weight:900;margin-bottom:3px;">${item.name}</div>
-          <div style="font-size:12px;color:#E4D2F0;">${item.desc}</div>
+          <div style="font-size:12px;color:#E4D2F0;margin-bottom:4px;">${item.desc}</div>
+          ${item.mustEat ? `<div style="font-size:11.5px;color:#FFD60A;font-weight:700;">🔥 必食：${item.mustEat}</div>` : ''}
+          ${item.photoTip ? `<div style="font-size:11.5px;color:#FF8CE0;font-weight:700;margin-top:2px;">📸 打卡：${item.photoTip}</div>` : ''}
         </button>
       `).join("");
 
@@ -1014,12 +1300,13 @@
       document.getElementById("pickerModal").classList.add("hidden");
     }
 
-    // 渲染「餐廳＆熱點自選庫」
+    // 渲染「餐廳必食＆網紅打卡自選庫」
     function renderVault() {
       const filters = [
         { id: "all", lbl: "🌈 全部餐廳＆熱點" },
-        { id: "food", lbl: "🍽️ 精選餐廳" },
-        { id: "spot", lbl: "✨ 親子＆妖艷熱點" }
+        { id: "food", lbl: "🍽️ 必食餐廳" },
+        { id: "ig", lbl: "📸 網紅打卡熱點" },
+        { id: "spot", lbl: "👨‍👩‍👧 親子＆玩雪熱點" }
       ];
       const fBox = document.getElementById("vaultFilters");
       fBox.innerHTML = filters.map(f => `
@@ -1030,19 +1317,28 @@
         renderVault();
       }));
 
-      const items = Object.entries(OPTIONS_DB).filter(([_, v]) => activeVaultFilter === "all" || v.kind === activeVaultFilter);
+      const items = Object.entries(OPTIONS_DB).filter(([_, v]) => {
+        if (activeVaultFilter === "all") return true;
+        if (activeVaultFilter === "ig") return !!v.igSpot;
+        return v.kind === activeVaultFilter;
+      });
       document.getElementById("vaultGrid").innerHTML = items.map(([_, item]) => `
         <div class="vault-card">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
               <span style="font-size:11px;font-weight:900;color:#FFD60A;">📍 ${item.area}</span>
-              <span class="tag-swappable">${item.kind === 'food' ? '🍽️ 餐廳' : '✨ 熱點'}</span>
+              <div style="display:flex;gap:5px;">
+                ${item.igSpot ? `<span class="tag-ig">📸 網紅打卡</span>` : ''}
+                <span class="tag-swappable">${item.kind === 'food' ? '🍽️ 餐廳' : '✨ 熱點'}</span>
+              </div>
             </div>
-            <div style="font-size:15px;font-weight:900;margin-bottom:6px;color:#FFF;">${item.name}</div>
+            <div style="font-size:15px;font-weight:900;color:#FFF;">${item.name}</div>
             <div style="font-size:12.5px;color:#E4D2F0;">${item.desc}</div>
+            ${item.mustEat ? `<div class="must-eat-box"><strong>🔥 必食推介：</strong>${item.mustEat}</div>` : ''}
+            ${item.photoTip ? `<div class="photo-tip-box"><strong>📸 打卡秘技：</strong>${item.photoTip}</div>` : ''}
           </div>
-          <div style="display:flex;justify-content:flex-end;">
-            <a href="${mapUrl(item.mapQ)}" target="_blank" rel="noopener noreferrer" class="btn-ghost">📍 Google Maps</a>
+          <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+            ${renderMapButtons(item.mapQ, item.jpQ)}
           </div>
         </div>
       `).join("");
@@ -1074,6 +1370,7 @@
       showToast("✨ 已重設返原始推薦行程！");
     });
 
+    renderMapBar();
     renderPlan();
   </script>
 </body>
