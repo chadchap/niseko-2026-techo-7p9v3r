@@ -667,11 +667,11 @@
       <button id="tabVaultBtn" class="mode-btn">💋 餐廳必食＆網紅打卡庫</button>
     </div>
 
-    <!-- 日本多地圖導航切換列（保留 Google Maps＋日本常用地圖） -->
+    <!-- 日本多地圖導航切換列（Google Maps + NAVITIME） -->
     <div class="map-bar">
-      <div class="map-bar-label">🗺️ 日本導航地圖偏好（每張卡都可直接撳 4 款地圖）：</div>
+      <div class="map-bar-label">🗺️ 日本導航地圖偏好（每張卡都可直接撳 2 款地圖）：</div>
       <div id="mapBarPills" class="map-bar-pills"></div>
-      <div class="map-tip-line">💡 小貼士：Naver Map 係韓國地圖；日本除 <strong>Google Maps</strong> 外，當地最準最常用係 <strong>Yahoo! MAP</strong>、<strong>Apple 地圖</strong> 同 <strong>NAVITIME</strong>！</div>
+      <div class="map-tip-line">💡 支援 <strong>Google Maps</strong> 及日本旅遊專用 <strong>NAVITIME</strong>（路線／交通／自駕都啱用）！</div>
     </div>
 
     <!-- 行程檢視 -->
@@ -722,25 +722,13 @@
     const STORAGE_KEY = "niseko_2026_glam_pride_v1";
     const MAP_PREF_KEY = "niseko_2026_map_pref_v1";
 
-    // 日本適用 4 大地圖導航選項（保留 Google Maps + 日本常用地圖）
+    // 日本適用 2 大地圖導航選項（Google Maps + NAVITIME）
     const MAP_PROVIDERS = [
       {
         id: "google",
         label: "📍 Google Maps",
-        short: "📍 Google",
+        short: "📍 Google Maps",
         buildUrl: (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
-      },
-      {
-        id: "apple",
-        label: "🍎 Apple 地圖",
-        short: "🍎 Apple",
-        buildUrl: (q) => `https://maps.apple.com/?q=${encodeURIComponent(q)}`
-      },
-      {
-        id: "yahoo",
-        label: "🇯🇵 Yahoo! MAP",
-        short: "🇯🇵 Yahoo!",
-        buildUrl: (q, jpQ) => `https://map.yahoo.co.jp/search?q=${encodeURIComponent(jpQ || q)}`
       },
       {
         id: "navitime",
